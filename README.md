@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeftOver Project
 
-## Getting Started
+**LeftOver** is a Canadian take-home pay and budget calculator (static Next.js app). It estimates net income after federal and provincial income tax and CPP/EI for **provinces and territories outside Quebec**, then shows how take-home splits across your expenses—weekly, monthly, and yearly.
 
-First, run the development server:
+> **Disclaimer:** Educational estimates only—not tax, legal, or financial advice. Quebec is not supported.
+
+## Stack
+
+- Next.js 15 (App Router), TypeScript, Tailwind CSS, shadcn/ui, Zod
+- Static export (`output: 'export'`) for **GitHub Pages**
+- Vitest for unit tests (`npm test`)
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # produces ./out
+npm run lint
+npm test
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## GitHub Pages
 
-## Learn More
+1. In the repo **Settings → Pages**: set **Source** to **GitHub Actions** (not `gh-pages` branch unless you change the workflow).
+2. Push to `main` (or `master`). The workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) builds with  
+   `NEXT_PUBLIC_BASE_PATH=/<repository-name>` so assets work on `https://<user>.github.io/<repo>/`.
+3. For a **user/org site** at `https://<user>.github.io/` (no repo path), build with an **empty** `NEXT_PUBLIC_BASE_PATH` (see [`.env.example`](.env.example)).
 
-To learn more about Next.js, take a look at the following resources:
+## Publishing the repo (first time)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Repository name on GitHub: **LeftOver-Project** (display name: LeftOver Project).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+gh auth login
+cd "path\to\NetWorth"
+gh repo create LeftOver-Project --public --source=. --remote=origin --description "LeftOver Project — Canadian take-home pay and budget calculator (estimate)" --push
+```
 
-## Deploy on Vercel
+If `LeftOver-Project` is taken, pick another name and set `NEXT_PUBLIC_BASE_PATH` (see [`.env.example`](.env.example)) to match that repo name for GitHub Pages asset paths.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Private / TBD.
