@@ -1,35 +1,36 @@
-# LeftOver
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-**LeftOver** is a Canadian take-home pay and budget calculator (static web app). It estimates net income after federal and provincial tax and CPP/EI (excluding Quebec in v1), then helps you see what’s left after your expenses—weekly, monthly, and yearly.
+## Getting Started
 
-> **Disclaimer:** Educational estimates only—not tax, legal, or financial advice.
+First, run the development server:
 
-## Status
-
-Repository initialized; app implementation is in progress. Planned stack: Next.js (static export) or Vite + React, deployed to **GitHub Pages**.
-
-## Publishing to GitHub
-
-Git is initialized with an initial commit. **GitHub CLI** (`gh`) must be logged in once on this machine:
-
-1. Run: `gh auth login` (choose GitHub.com, HTTPS, and authenticate in the browser).
-2. Create the remote repository and push (pick a **unique repo name** if `leftover` is taken):
-
-```powershell
-cd "c:\Users\laksh\OneDrive\Documents\NetWorth"
-gh repo create leftover --public --source=. --remote=origin --description "LeftOver — Canadian take-home pay and budget calculator (estimate)" --push
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-If the repo name is unavailable, use e.g. `gh repo create leftover-ca --public ...` instead.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### GitHub Project (board)
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-After the repo exists on GitHub: open the repo → **Projects** → **New project** (or use an organization-level project and link this repository). **GitHub Projects** is separate from the git repo; it is optional for tracking tasks.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Local development
+## Learn More
 
-Instructions will be added after the project is scaffolded (`package.json` scripts).
+To learn more about Next.js, take a look at the following resources:
 
-## License
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-TBD.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
